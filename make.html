@@ -1,25 +1,25 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>صانع هدايا شُعور</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شُعور | الأكواد</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;min-width:0}body{margin:0;background:#4a1518;color:#f6e6c4;font:18px/1.6 Amiri,serif}
-main{max-width:560px;margin:auto;padding:26px 18px 60px}h1{font:700 38px/1.5 "Aref Ruqaa",Amiri,serif;margin:0 0 14px}
-form{display:grid;gap:16px;background:#ecdcb6;color:#241a15;padding:22px 18px;border-radius:6px}
-label{display:grid;gap:5px;font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input,textarea,select{width:100%;font:18px/1.6 Amiri,serif;padding:8px 12px;border:1px solid #8a6f45;border-radius:4px;background:#fffaf0;color:#241a15}
-textarea{min-height:190px;resize:vertical}button,.btn{display:block;width:100%;text-align:center;font:700 19px/1.3 Amiri,serif;min-height:50px;padding:12px;border:0;border-radius:4px;background:#7c1d24;color:#fff3da;text-decoration:none;cursor:pointer}
-:focus-visible{outline:3px solid #c9964a;outline-offset:2px}#out{display:grid;gap:12px;margin-top:20px}#out[hidden]{display:none}#link{direction:ltr;font:14px/1.4 monospace;height:84px;min-height:0;word-break:break-all}.b{background:#c9964a;color:#241a15}small{font-weight:400}
-</style></head><body><main><h1>صانع هدايا شُعور</h1>
-<form id="f"><label>اسم صاحب الهدية<input id="n" required maxlength="24" value=""></label>
-<div class="two"><label>العمر<input id="a" required inputmode="numeric" maxlength="2"></label><label>التاريخ<input id="d" required maxlength="14" placeholder="12/26" dir="ltr"></label></div>
-<label>الهدية لـ<select id="g"><option value="m">ولد / رجل</option><option value="f">بنت / امرأة</option></select></label>
-<label><span>الرسالة <small>(كل سطر يظهر لحاله)</small></span><textarea id="l" required maxlength="700"></textarea></label>
-<label>المفاجأة تحت البطاقة<input id="s" required maxlength="80"></label><label>التوقيع في الآخر<input id="w" required maxlength="50" placeholder="من ..."></label>
-<button>اصنع الرابط</button></form>
-<div id="out" hidden aria-live="polite"><label>رابط الهدية<textarea id="link" readonly></textarea></label><button id="copy" class="b" type="button">انسخ الرابط</button><a class="btn" id="open" target="_blank" rel="noopener">جرّب الهدية</a><a class="btn b" id="wa" target="_blank" rel="noopener">أرسلها واتساب</a></div></main>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#4a1518;color:#f6e6c4;font:18px/1.6 Amiri,FreeSerif,serif}main{max-width:600px;margin:auto;padding:22px 16px 60px}
+h1{font:700 36px/1.5 "Aref Ruqaa",Amiri,FreeSerif,serif;margin:0 0 12px}.box{display:grid;gap:14px;background:#ecdcb6;color:#241a15;padding:20px 16px;border-radius:6px;margin-bottom:20px}label{display:grid;gap:5px;font-weight:700}
+input,select{width:100%;font:18px/1.6 Amiri,serif;min-height:50px;padding:8px 12px;border:1px solid #8a6f45;border-radius:4px;background:#fffaf0;color:#241a15}
+button{font:700 18px/1.3 Amiri,serif;min-height:48px;padding:10px 18px 12px;border:0;border-radius:4px;background:#7c1d24;color:#fff3da;cursor:pointer}button.b{background:#c9964a;color:#241a15}:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:12px}.r{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;border-bottom:1px solid #ffffff33;align-items:center}.r b{font:700 21px/1.3 monospace;direction:ltr;text-align:right}.r small{grid-column:1;font-size:16px}.r div{grid-row:1/3;grid-column:2;display:flex;gap:8px}.r button{padding:8px 13px 10px;min-height:44px;font-size:16px}.used b{text-decoration:line-through;opacity:.6}#msg{min-height:1.7em;font-weight:700;margin:0}
+</style></head><body><main><h1>أكواد شُعور</h1><p id="msg" role="status">لحظة، نفتح السيرفر… ممكن تاخذ دقيقة</p>
+<form class="box" id="in" hidden><label><span id="lt">كلمة المرور</span><input id="pw" type="password" minlength="8" maxlength="100" required autocomplete="current-password"></label><button>دخول</button></form>
+<div id="app" hidden><form class="box" id="mk"><div class="two"><label>كم كود<input id="ct" type="number" min="1" max="30" value="1" required></label><label>ملاحظة (اختياري)<input id="nt" maxlength="60" placeholder="رقم الطلب أو اسم الزبون"></label></div><button>اصنع أكواد</button></form><p id="sum"></p><div id="ls"></div><button class="b" id="bye" style="margin-top:20px">خروج</button></div></main>
 <script>{
-const $=i=>document.getElementById(i),b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const pack=async o=>{const u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}catch(e){return'p'+b64(u)}};
-$('f').oninput=()=>$('out').hidden=true;
-$('f').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim();const h=await pack({n:v('n'),a:v('a'),d:v('d'),g:v('g'),l:v('l'),s:v('s'),f:v('w')});const u=new URL('./',location.href.split('#')[0]).href+(location.protocol==='file:'?'index.html':'')+'#'+h;$('link').value=u;$('open').href=u;$('wa').href='https://wa.me/?text='+encodeURIComponent('وصلتك هدية، افتحها:\n'+u);$('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'})};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').value)}catch(e){$('link').select();document.execCommand('copy')}$('copy').textContent='انتسخ';setTimeout(()=>$('copy').textContent='انسخ الرابط',1500)};
+const $=i=>document.getElementById(i),API=location.hostname==='localhost'?'http://localhost:8124':'https://shuor-photos.onrender.com',SITE=new URL('./',location.href).href;let tk='';try{tk=localStorage.getItem('adm')||''}catch(e){}
+const say=t=>$('msg').textContent=t,api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{...(b?{'Content-Type':'application/json'}:{}),...(tk?{Authorization:'Bearer '+tk}:{})},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw{s:r.status,e:j.e};return j};
+const keep=t=>{tk=t;try{t?localStorage.setItem('adm',t):localStorage.removeItem('adm')}catch(e){}};
+const pretty=c=>c.slice(0,4)+'-'+c.slice(4),text=c=>'هذا كود هديتك من شُعور: '+pretty(c)+'\nصمّم هديتك من هنا:\n'+SITE+'\nالكود يشتغل مرة وحدة، فتأكد من كل شي قبل ما تأكد.';
+const gate=async()=>{$('app').hidden=true;const o=(await api('/admin')).owner;$('in').hidden=false;$('lt').textContent=o?'كلمة المرور':'اختر كلمة مرور لك (8 خانات أو أكثر)';$('pw').autocomplete=o?'current-password':'new-password';say(o?'':'أول مرة: اللي تكتبه الحين هو كلمة مرورك، احفظها')};
+const draw=l=>{$('in').hidden=true;$('app').hidden=false;say('');const u=l.filter(c=>c.used_at).length;$('sum').textContent=l.length?`جديد: ${l.length-u}، مستخدم: ${u}`:'ما فيه أكواد للحين';$('ls').textContent='';l.forEach(c=>{const d=document.createElement('div');d.className='r'+(c.used_at?' used':'');const b=document.createElement('b');b.textContent=pretty(c.code);const s=document.createElement('small');s.textContent=(c.used_at?'انستخدم '+new Date(c.used_at).toLocaleDateString('ar-SA-u-ca-gregory'):'جديد')+(c.note?' · '+c.note:'');d.append(b,s);if(!c.used_at){const w=document.createElement('div'),k=document.createElement('button'),x=document.createElement('button');k.className='b';k.textContent='انسخ للزبون';k.onclick=async()=>{try{await navigator.clipboard.writeText(text(c.code));k.textContent='انتسخ';setTimeout(()=>k.textContent='انسخ للزبون',1500)}catch(e){say(text(c.code))}};x.textContent='حذف';let sure=0;x.onclick=async()=>{if(!sure){sure=1;x.textContent='أكيد؟';setTimeout(()=>{sure=0;x.textContent='حذف'},3000);return}await run(()=>api('/admin/codes',{drop:c.code}));load()};w.append(k,x);d.append(w)}$('ls').append(d)})};
+const run=async f=>{try{return await f()}catch(e){if(e.s===401){keep('');await gate().catch(()=>{})}say(e.e==='wrong'?'كلمة المرور غلط':e.e==='slow'?'محاولات كثيرة، انتظر ربع ساعة':e.s===401?'سجّل دخولك من جديد':'صار خطأ، جرّب مرة ثانية')}};
+const load=()=>run(async()=>draw((await api('/admin/codes')).codes));
+$('in').onsubmit=e=>{e.preventDefault();run(async()=>{keep((await api('/admin/login',{pass:$('pw').value})).token);$('pw').value='';await load()})};
+$('mk').onsubmit=e=>{e.preventDefault();run(async()=>{await api('/admin/codes',{count:+$('ct').value,note:$('nt').value.trim()});$('nt').value='';await load()})};
+$('bye').onclick=()=>{keep('');run(gate)};
+(async()=>{for(let i=0;i<6;i++){try{await fetch(API+'/ok');break}catch(e){await new Promise(r=>setTimeout(r,8000))}}tk?load():run(gate)})();
 }</script></body></html>
