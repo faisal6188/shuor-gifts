@@ -1,0 +1,22 @@
+databases:
+  - name: shuor-photos-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    ipAllowList: []
+services:
+  - type: web
+    name: shuor-photos
+    runtime: node
+    plan: free
+    region: frankfurt
+    repo: https://github.com/faisal6188/shuor-gifts
+    branch: main
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /ok
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shuor-photos-db
+          property: connectionString
